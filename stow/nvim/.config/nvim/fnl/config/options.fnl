@@ -57,7 +57,12 @@
    :completeopt [:menu :menuone :noselect]
    :shortmess #($1:append {:c true})})
 
+(local disabled-providers [:node :perl :python3 :ruby])
+
 (fn init []
+  (each [_ provider (ipairs disabled-providers)]
+    (tset vim.g (.. :loaded_ provider :_provider) 0))
+
   (each [option value (pairs options)]
     (if (= :function (type value))
       (value (. vim.opt option))
