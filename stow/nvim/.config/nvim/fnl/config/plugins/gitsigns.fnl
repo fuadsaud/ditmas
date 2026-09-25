@@ -7,8 +7,6 @@
   (gitsigns.setup
     {:on_attach
      (fn [bufnr]
-       (vim.notify "Running config.plugins.gitsigns/on_attach")
-
        (telescope.load_extension "git_signs")
 
        (let [buf-set-keymap-fn (fn [mode mapping target-fn opts]
