@@ -207,6 +207,7 @@
   (lazy.setup
     (prepare specs)
     {:checker {:enabled true}
+     :rocks {:enabled false}
      :dev {:path "~/Sources/fuadsaud"}}))
 
 {: init}

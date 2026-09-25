@@ -27,6 +27,6 @@ local function prepare(specs0)
   return nfnl_core.map(prepare_one, nfnl_core["kv-pairs"](specs0))
 end
 local function init()
-  return lazy.setup(prepare(specs), {checker = {enabled = true}, dev = {path = "~/Sources/fuadsaud"}})
+  return lazy.setup(prepare(specs), {checker = {enabled = true}, rocks = {enabled = false}, dev = {path = "~/Sources/fuadsaud"}})
 end
 return {init = init}
