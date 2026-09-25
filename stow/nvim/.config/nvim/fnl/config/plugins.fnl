@@ -27,7 +27,6 @@
                                           :pmizio/typescript-tools.nvim {:dependencies {:nvim-lua/plenary.nvim {}
                                                                                         :neovim/nvim-lspconfig {}}}}}
 
-   :creativenull/efmls-configs-nvim {:dependencies {:neovim/nvim-lspconfig {}}}
    :smjonas/inc-rename.nvim {:config true}
 
    ; formatting
