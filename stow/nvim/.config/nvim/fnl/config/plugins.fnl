@@ -59,7 +59,7 @@
    :sheerun/vim-polyglot {}
    :nvim-treesitter/nvim-treesitter {:build ":TSUpdate"
                                      :main :config.plugins.treesitter}
-   :norcalli/nvim-colorizer.lua {:main :config.plugins.colorizer}
+   :catgoose/nvim-colorizer.lua {:main :config.plugins.colorizer}
    :HiPhish/rainbow-delimiters.nvim {:dependencies {:nvim-treesitter/nvim-treesitter {}}}
 
    ; text manipulation
