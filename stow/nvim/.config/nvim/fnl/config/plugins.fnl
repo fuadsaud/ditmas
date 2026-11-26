@@ -57,7 +57,9 @@
 
    ; syntax
    :sheerun/vim-polyglot {}
-   :nvim-treesitter/nvim-treesitter {:build ":TSUpdate"
+   :nvim-treesitter/nvim-treesitter {:branch :main
+                                     :lazy false
+                                     :build ":TSUpdate"
                                      :main :config.plugins.treesitter}
    :catgoose/nvim-colorizer.lua {:main :config.plugins.colorizer}
    :HiPhish/rainbow-delimiters.nvim {:dependencies {:nvim-treesitter/nvim-treesitter {}}}
