@@ -21,11 +21,7 @@
                                        :main :config.plugins.mason-lspconfig}
    :williamboman/mason.nvim {:build ":MasonUpdate"}
    :neovim/nvim-lspconfig {:main :config.plugins.lsp
-                           :dependencies {:nvimtools/none-ls.nvim {:dependencies {:nvim-lua/plenary.nvim {}}}
-                                          :jose-elias-alvarez/typescript.nvim {}
-                                          :davidosomething/format-ts-errors.nvim {}
-                                          :pmizio/typescript-tools.nvim {:dependencies {:nvim-lua/plenary.nvim {}
-                                                                                        :neovim/nvim-lspconfig {}}}}}
+                           :dependencies {:nvimtools/none-ls.nvim {:dependencies {:nvim-lua/plenary.nvim {}}}}}
 
    :smjonas/inc-rename.nvim {:config true}
 

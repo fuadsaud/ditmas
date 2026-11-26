@@ -6,9 +6,6 @@
 (local neodev (autoload :neodev))
 (local telescope-builtin (autoload :telescope.builtin))
 (local telescope-themes (autoload :telescope.themes))
-(local typescript (autoload :typescript))
-(local typescript-tools (autoload :typescript-tools))
-(local format-ts-errors (autoload :format-ts-errors))
 
 (local verbose? false)
 
@@ -149,7 +146,9 @@
 
    :bashls default-server-opts
 
-   :taplo default-server-opts})
+   :taplo default-server-opts
+
+   :tsc default-server-opts})
 
 (fn setup-mason []
   (mason.setup {})
@@ -168,48 +167,11 @@
 (fn setup-neodev []
   (neodev.setup {}))
 
-(fn setup-typescript []
-  (let [settings {:inlayHints {:includeInlayEnumMemberValueHints true
-                               :includeInlayFunctionLikeReturnTypeHints true
-                               :includeInlayFunctionParameterTypeHints true
-                               :includeInlayPropertyDeclarationTypeHints true
-                               :includeInlayParameterNameHints :all
-                               :includeInlayParameterNameHintsWhenArgumentMatchesName true
-                               :includeInlayVariableTypeHints true
-                               :includeInlayVariableTypeHintsWhenArgumentMatchesName true}
-                  :implementationsCodeLens {:enabled true}
-                  :referencesCodeLens {:enabled true
-                                       :showOnAllFunctions true}}]
-    (typescript.setup {:server (nfnl-core.merge
-                                 default-server-opts
-                                 {:settings {:javascript settings
-                                             :typescript settings}})})))
-
-(fn setup-typescript-tools []
-  (typescript-tools.setup {:expose_as_code_action "all"
-                           :handlers {:textDocument/publishDiagnostics
-                                      (fn [a result ctx config]
-                                        (when (not= nil result.diagnostics)
-                                          (let [updated-entries (icollect [_ entry (ipairs result.diagnostics)]
-                                                                         (let [formatter (. format-ts-errors entry.code)]
-                                                                           (nfnl-core.update entry :message
-                                                                                             (fn [message]
-                                                                                               (if false ; formatter is truncating some messages 😭
-                                                                                                (formatter message)
-                                                                                                message)))))]
-                                            (vim.lsp.diagnostic.on_publish_diagnostics
-                                              a
-                                              (nfnl-core.assoc result :diagnostics updated-entries)
-                                              ctx
-                                              config))))}
-                           :code_lens "all"}))
-
 (fn setup []
   (log "config.plugins.lspconfig/config")
 
   (setup-mason)
   (setup-neodev)
-  (setup-lspconfig)
-  (setup-typescript-tools))
+  (setup-lspconfig))
 
 {: setup}

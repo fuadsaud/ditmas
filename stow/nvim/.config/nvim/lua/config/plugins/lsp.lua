@@ -8,9 +8,6 @@ local mason_lspconfig = autoload("mason-lspconfig")
 local neodev = autoload("neodev")
 local telescope_builtin = autoload("telescope.builtin")
 local telescope_themes = autoload("telescope.themes")
-local typescript = autoload("typescript")
-local typescript_tools = autoload("typescript-tools")
-local format_ts_errors = autoload("format-ts-errors")
 local verbose_3f = false
 local function log(message)
   if verbose_3f then
@@ -217,7 +214,7 @@ local function _49_(client, bufnr)
   client.server_capabilities.defintionProvider = false
   return default_server_opts.on_attach(client, bufnr)
 end
-server__3econfig = {clojure_lsp = nfnl_core.merge(default_server_opts, {on_attach = _35_}), html = default_server_opts, cssls = default_server_opts, jsonls = default_server_opts, yamlls = default_server_opts, emmet_language_server = default_server_opts, cssmodules_ls = nfnl_core.merge(default_server_opts, {on_attach = _49_}), stylelint_lsp = nfnl_core.merge(default_server_opts, {settings = {stylelintplus = {autoFixOnFormat = true}}}), eslint = nfnl_core.merge(default_server_opts, {settings = {rulesCustomizations = {{rule = "prettier/prettier", severity = "off"}}}}), lua_ls = nfnl_core.merge(default_server_opts, {settings = {Lua = {diagnostics = {globals = {"vim"}}}}}), fennel_language_server = nfnl_core.merge(default_server_opts, {settings = {fennel = {workspace = {library = vim.api.nvim_list_runtime_paths()}, diagnostics = {globals = {"vim"}}}}}), bashls = default_server_opts, taplo = default_server_opts}
+server__3econfig = {clojure_lsp = nfnl_core.merge(default_server_opts, {on_attach = _35_}), html = default_server_opts, cssls = default_server_opts, jsonls = default_server_opts, yamlls = default_server_opts, emmet_language_server = default_server_opts, cssmodules_ls = nfnl_core.merge(default_server_opts, {on_attach = _49_}), stylelint_lsp = nfnl_core.merge(default_server_opts, {settings = {stylelintplus = {autoFixOnFormat = true}}}), eslint = nfnl_core.merge(default_server_opts, {settings = {rulesCustomizations = {{rule = "prettier/prettier", severity = "off"}}}}), lua_ls = nfnl_core.merge(default_server_opts, {settings = {Lua = {diagnostics = {globals = {"vim"}}}}}), fennel_language_server = nfnl_core.merge(default_server_opts, {settings = {fennel = {workspace = {library = vim.api.nvim_list_runtime_paths()}, diagnostics = {globals = {"vim"}}}}}), bashls = default_server_opts, taplo = default_server_opts, tsc = default_server_opts}
 local function setup_mason()
   mason.setup({})
   mason_lspconfig.setup({automatic_installation = true})
@@ -234,50 +231,10 @@ end
 local function setup_neodev()
   return neodev.setup({})
 end
-local function setup_typescript()
-  local settings = {inlayHints = {includeInlayEnumMemberValueHints = true, includeInlayFunctionLikeReturnTypeHints = true, includeInlayFunctionParameterTypeHints = true, includeInlayPropertyDeclarationTypeHints = true, includeInlayParameterNameHints = "all", includeInlayParameterNameHintsWhenArgumentMatchesName = true, includeInlayVariableTypeHints = true, includeInlayVariableTypeHintsWhenArgumentMatchesName = true}, implementationsCodeLens = {enabled = true}, referencesCodeLens = {enabled = true, showOnAllFunctions = true}}
-  return typescript.setup({server = nfnl_core.merge(default_server_opts, {settings = {javascript = settings, typescript = settings}})})
-end
-local function setup_typescript_tools()
-  local function _50_(a, result, ctx, config)
-    if (nil ~= result.diagnostics) then
-      local updated_entries
-      do
-        local tbl_26_ = {}
-        local i_27_ = 0
-        for _, entry in ipairs(result.diagnostics) do
-          local val_28_
-          do
-            local formatter = format_ts_errors[entry.code]
-            local function _51_(message)
-              if false then
-                return formatter(message)
-              else
-                return message
-              end
-            end
-            val_28_ = nfnl_core.update(entry, "message", _51_)
-          end
-          if (nil ~= val_28_) then
-            i_27_ = (i_27_ + 1)
-            tbl_26_[i_27_] = val_28_
-          else
-          end
-        end
-        updated_entries = tbl_26_
-      end
-      return vim.lsp.diagnostic.on_publish_diagnostics(a, nfnl_core.assoc(result, "diagnostics", updated_entries), ctx, config)
-    else
-      return nil
-    end
-  end
-  return typescript_tools.setup({expose_as_code_action = "all", handlers = {["textDocument/publishDiagnostics"] = _50_}, code_lens = "all"})
-end
 local function setup()
   log("config.plugins.lspconfig/config")
   setup_mason()
   setup_neodev()
-  setup_lspconfig()
-  return setup_typescript_tools()
+  return setup_lspconfig()
 end
 return {setup = setup}
